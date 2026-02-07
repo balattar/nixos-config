@@ -10,12 +10,19 @@
     systems.url = "github:nix-systems/default";
   };
 
-  outputs = {
-    self, nixpkgs, home-manager, flake-utils, treefmt-nix, systems, ... }@inputs:
-    let 
+  outputs =
+    {
+      self,
+      nixpkgs,
+      home-manager,
+      treefmt-nix,
+      systems,
+      ...
+    }:
+    let
       eachSystem = f: nixpkgs.lib.genAttrs (import systems) (system: f nixpkgs.legacyPackages.${system});
       treefmtEval = eachSystem (pkgs: treefmt-nix.lib.evalModule pkgs ./treefmt.nix);
-    in 
+    in
     {
       formatter = eachSystem (pkgs: treefmtEval.${pkgs.system}.config.build.wrapper);
       checks = eachSystem (pkgs: {
@@ -23,23 +30,24 @@
       });
 
       homeConfigurations = {
-        macbook = let 
-          pkgs = import nixpkgs {
-            system = "aarch64-darwin";
-            config.allowUnfree = true;
-          };
+        macbook =
+          let
+            pkgs = import nixpkgs {
+              system = "aarch64-darwin";
+              config.allowUnfree = true;
+            };
           in
           home-manager.lib.homeManagerConfiguration {
-          inherit pkgs;
-          modules = [
-            ./home.nix
-            {
-              home.username = "bader";
-              home.homeDirectory = "/Users/bader";
-              home.stateVersion = "25.11";
-            }
-          ];
-        };
+            inherit pkgs;
+            modules = [
+              ./home.nix
+              {
+                home.username = "bader";
+                home.homeDirectory = "/Users/bader";
+                home.stateVersion = "25.11";
+              }
+            ];
+          };
       };
     };
 }

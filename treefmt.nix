@@ -1,4 +1,4 @@
-# treefmt.nix 
+# treefmt.nix
 { ... }:
 {
   # Used to find the project root
@@ -14,6 +14,6 @@
 
   programs.jsonfmt.enable = true;
   programs.just.enable = true;
-  programs.typos.enable = true; 
+  programs.typos.enable = true;
   programs.yamlfmt.enable = true;
 }

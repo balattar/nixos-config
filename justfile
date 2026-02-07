@@ -1,8 +1,8 @@
 switch:
-    home-manager switch -- --flake .#macbook
+    nix run home-manager#home-manager switch -- --flake .#macbook
 
 format:
-    nix fmmt
+    nix fmt
 
 update:
     nix flake update
