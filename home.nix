@@ -62,20 +62,6 @@
         settings = builtins.fromTOML (builtins.readFile ./config/starship.toml);
       };
 
-      zsh = {
-        enable = true;
-        enableCompletions = true;
-        autosuggestions.enable = true;
-        syntaxHighlighting.enable = true;
-        autocd = false;
-
-        initContent = lib.mkBefore ''
-
-          # Setup starship agent
-          eval "$(starship init zsh)"
-        '';
-      };
-
       git = {
         enable = true;
         settings = {

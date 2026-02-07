@@ -13,17 +13,23 @@
   outputs = {
     self, nixpkgs, home-manager, flake-utils, treefmt-nix, systems, ... }@inputs:
     let 
-      eachSystem = f: nixpkgs.lib.genAttrs (import systems) (system f nixpkgs.legacyPackages.${system});
+      eachSystem = f: nixpkgs.lib.genAttrs (import systems) (system: f nixpkgs.legacyPackages.${system});
       treefmtEval = eachSystem (pkgs: treefmt-nix.lib.evalModule pkgs ./treefmt.nix);
     in 
     {
       formatter = eachSystem (pkgs: treefmtEval.${pkgs.system}.config.build.wrapper);
       checks = eachSystem (pkgs: {
-        formatting = ftreefmtEval.${pkgs.system}.config.build.check self;
+        formatting = treefmtEval.${pkgs.system}.config.build.check self;
       });
 
       homeConfigurations = {
-        macbook = home-manager.lib.homeManagerConfiguration {
+        macbook = let 
+          pkgs = import nixpkgs {
+            system = "aarch64-darwin";
+            config.allowUnfree = true;
+          };
+          in
+          home-manager.lib.homeManagerConfiguration {
           inherit pkgs;
           modules = [
             ./home.nix
@@ -34,6 +40,6 @@
             }
           ];
         };
-      }
+      };
     };
 }
