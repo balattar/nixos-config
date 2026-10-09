@@ -330,6 +330,9 @@
 
         # Setup up starship prompt
         eval "$(starship init zsh)"
+
+        # Add cargo bin to path
+        export PATH="$HOME/.cargo/bin:$PATH"
       '';
     };
   };
